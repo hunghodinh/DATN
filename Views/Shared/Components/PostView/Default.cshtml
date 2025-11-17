@@ -1,0 +1,59 @@
+﻿@using DA.Models;
+@model IList<TbPost>
+
+<!-- Blog area start from here -->
+<div class="main-blog-area pb-100px">
+    <div class="container">
+        <!-- section title start -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title text-center mb-30px0px">
+                    <h2 class="title">Tin Mới</h2>
+                </div>
+            </div>
+        </div>
+        <!-- section title end -->
+        <div class="row">
+            @foreach (var p in Model)
+            {
+                <div class="col-lg-6 col-sm-6">
+                    <div class="single-blog">
+                        <div class="blog-image">
+                            <a href="#"><img src="~/@p.Image" style="width: 180px; max-height: 260px" class="img-responsive w-100" alt=""></a>
+                        </div>
+                        <div class="blog-text">
+                            <div class="blog-athor-date line-height-1">
+                                <span class="blog-date"><i class="fa fa-calendar" aria-hidden="true"></i> @((p.CreatedDate != null) ? ((DateTime)p.CreatedDate).ToString("dd/MM/yyyy") : "")</span>
+                                <span><a class="blog-author" href="blog-grid.html"><i class="fa fa-user" aria-hidden="true"></i> @p.CreatedBy</a></span>
+                            </div>
+                            <h5 class="blog-heading"><a class="blog-heading-link" href="blog-single-left-sidebar.html">@TruncateWords(p.Description ?? "", 5)</a></h5>
+                            <p>@TruncateWords(p.Detail ?? "", 10)</p>
+                            <a asp-action="Details" asp-controller="Blog" asp-route-id="@p.PostId" class="btn btn-primary blog-btn"> Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- End single blog -->
+            }
+        </div>
+    </div>
+</div>
+<!-- Blog area end here -->
+@functions {
+    /**
+     * Hàm này cắt một chuỗi theo số lượng từ mong muốn
+     * và tự động thêm "..."
+     */
+    public static string TruncateWords(string input, int wordCount)
+    {
+        if (string.IsNullOrEmpty(input))
+        {
+            return "Chưa có mô tả";
+        }
+        var words = input.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length <= wordCount)
+        {
+            return input;
+        }
+        return string.Join(" ", words.Take(wordCount)) + " ...";
+    }
+}

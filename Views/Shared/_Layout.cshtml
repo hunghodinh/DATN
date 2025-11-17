@@ -1,0 +1,395 @@
+﻿
+<!DOCTYPE html>
+<html lang="zxx" dir="ltr">
+
+
+<!-- Mirrored from htmldemo.net/hmart/hmart/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 04 Nov 2025 15:31:27 GMT -->
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComputerShop</title>
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="Hmart-Smart Product eCommerce html Template">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="~/assets/images/logoweb2.png" />
+    <!-- CSS
+    ============================================ -->
+    <link rel="stylesheet" href="~/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/assets/css/font.awesome.css" />
+    <link rel="stylesheet" href="~/assets/css/pe-icon-7-stroke.css" />
+    <link rel="stylesheet" href="~/assets/css/animate.min.css">
+    <link rel="stylesheet" href="~/assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="~/assets/css/venobox.css">
+    <link rel="stylesheet" href="~/assets/css/jquery-ui.min.css">
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="~/assets/css/style.css">
+    <!-- Minify Version -->
+    <!-- <link rel="stylesheet" href="~/assets/css/plugins.min.css">
+    <link rel="stylesheet" href="~/assets/css/style.min.css"> -->
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <header>
+            <!-- Header top area start -->
+            <div class="header-top" style="padding-top: 10px">
+                <div class="container">
+                    <div class="row justify-content-between align-items-center">
+                        <div class="col">
+                            <div class="welcome-text">
+                                <p></p>
+                            </div>
+                        </div>
+                        <div class="col d-none d-lg-block">
+                            <div class="top-nav">
+                                <ul>
+                                    <li><a href="tel:0123456789"><i class="fa fa-phone"></i> +012 3456 789</a></li>
+                                    <li><a href="mailto:demo@example.com"><i class="fa fa-envelope-o"></i> demo@example.com</a></li>
+                                    <li><a>Account</a></li>
+                                    <li>
+                                        <div class="header-actions">
+                                            <!-- Single Wedge Start -->
+                                            <a href="#offcanvas-account" class="header-action-btn offcanvas-toggle">
+                                                <i class="fa fa-user"></i>
+                                            </a>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Header top area end -->
+            <!-- Header action area start -->
+            <div class="header-bottom  d-none d-lg-block">
+                <div class="container">
+                    <div class="row justify-content-between align-items-center">
+                        <div class="col-lg-3 col">
+                            <div class="header-logo">
+                                <a href="#"><img style="width: 170px; max-height: 77px; object-fit: cover;"  src="~/assets/images/logoweb1.png" alt="Site Logo" /></a>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col">
+                            <div class="header-actions">
+                                <!-- Single Wedge End -->
+                                <a href="#offcanvas-cart" class="header-action-btn header-action-btn-cart offcanvas-toggle pr-0">
+                                    <i class="pe-7s-shopbag"></i>
+                                    <span class="header-action-num">01</span>
+                                    <!-- <span class="cart-amount">€30.00</span> -->
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Header action area end -->
+            <!-- Header action area start -->
+            <div class="header-bottom d-lg-none sticky-nav style-1">
+                <div class="container">
+                    <div class="row justify-content-between align-items-center">
+                        <div class="col-lg-3 col">
+                            <div class="header-logo">
+                                <a href="index.html"><img style="width: 170px; max-height: 77px; object-fit: cover;" src="~/assets/images/logoweb1.png" alt="Site Logo" /></a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 d-none d-lg-block">
+                            <div class="search-element">
+                                <form action="#">
+                                    <input type="text" placeholder="Search" />
+                                    <button><i class="pe-7s-search"></i></button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col">
+                            <div class="header-actions">
+                                <!-- Single Wedge End -->
+                                <a href="#offcanvas-cart" class="header-action-btn header-action-btn-cart offcanvas-toggle pr-0">
+                                    <i class="pe-7s-shopbag"></i>
+                                    <span class="header-action-num">01</span>
+                                    <!-- <span class="cart-amount">€30.00</span> -->
+                                </a>
+                                <a href="#offcanvas-mobile-menu" class="header-action-btn header-action-btn-menu offcanvas-toggle d-lg-none">
+                                    <i class="pe-7s-menu"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Header action area end -->
+            <!-- header navigation area start -->
+            <div class="header-nav-area d-none d-lg-block sticky-nav">
+                <div class="container">
+                    <div class="header-nav">
+                        <div class="main-menu position-relative">
+                            <ul>
+                                <li class="dropdown">
+                                    <a href="/Home/Index">Home</a>
+                                </li>
+                                <li><a href="/Product/Index">Shop</a></li>
+
+                                <li class="dropdown ">
+                                    <a href="/Blog/Index">Blog</a>
+                                </li>
+                                <li><a href="/Contact/Index">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- OffCanvas Wishlist Start -->
+        <div id="offcanvas-account" class="offcanvas offcanvas-account">
+            <div class="offcanvas-inner">
+
+                <!-- Header -->
+                <div class="offcanvas-header">
+                    <h3 class="offcanvas-title">Tài khoản</h3>
+                    <button class="offcanvas-close">&times;</button>
+                </div>
+
+                <!-- Body -->
+                <div class="offcanvas-body customScroll">
+                    <ul class="account-menu">
+                        <li><a href="profile.html">Xem thông tin cá nhân</a></li>
+                        <li><a href="login.html">Đăng nhập</a></li>
+                        <li><a href="logout.html">Đăng xuất</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer (nếu sau này cần button gì thêm) -->
+                <div class="offcanvas-footer">
+                    <!-- Optional buttons -->
+                </div>
+
+            </div>
+        </div>
+
+        <!-- OffCanvas Wishlist End -->
+
+        @RenderBody()
+
+        <!-- Footer Area Start -->
+        <div class="footer-area">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="container">
+                        <div class="row">
+                            <!-- Start single blog -->
+                            <div class="col-md-6 col-lg-3 mb-md-30px mb-lm-30px">
+                                <div class="single-wedge">
+                                    <div class="footer-logo">
+                                        <a href="index.html"><img style="width: 150px; max-height: 77px; object-fit: cover;" src="~/assets/images/logoweb1.png" alt=""></a>
+                                    </div>
+                                    <p class="about-text">
+                                    </p>
+                                    <ul class="link-follow">
+                                        <li>
+                                            <a class="m-0" title="Twitter" target="_blank" rel="noopener noreferrer" href="#">
+                                                <i class="fa fa-facebook"
+                                                   aria-hidden="true"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a title="Tumblr" target="_blank" rel="noopener noreferrer" href="#">
+                                                <i class="fa fa-tumblr" aria-hidden="true"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a title="Facebook" target="_blank" rel="noopener noreferrer" href="#">
+                                                <i class="fa fa-twitter" aria-hidden="true"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a title="Instagram" target="_blank" rel="noopener noreferrer" href="#">
+                                                <i class="fa fa-instagram" aria-hidden="true"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- End single blog -->
+                            <!-- Start single blog -->
+                            <div class="col-md-6 col-lg-3 col-sm-6 mb-lm-30px pl-lg-60px">
+                                <div class="single-wedge">
+                                    <h4 class="footer-herading">Dịch Vụ</h4>
+                                    <div class="footer-links">
+                                        <div class="footer-row">
+                                            <ul class="align-items-center">
+                                                <li class="li"><a class="single-link" href="#l">Tài Khoản Của Tôi</a></li>
+                                                <li class="li"><a class="single-link" href="#">Liên Hệ </a></li>
+                                                <li class="li"><a class="single-link" href="cart.html">Giỏ Hàng</a></li>
+                                                <li class="li"><a class="single-link" href="#">Cửa Hàng</a></li>
+                                                <li class="li"><a class="single-link" href="#">Đăng Nhập</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End single blog -->
+                            <!-- Start single blog -->
+                            <div class="col-md-6 col-lg-3 col-sm-6 mb-lm-30px pl-lg-40px">
+                                
+                            </div>
+                            <!-- End single blog -->
+                            <!-- Start single blog -->
+                            <div class="col-md-6 col-lg-3 col-sm-12">
+                                <div class="single-wedge">
+                                    <h4 class="footer-herading">Thông Tin Liên Hệ</h4>
+                                    <div class="footer-links">
+                                        <!-- News letter area -->
+                                        <p class="address">Địa Chỉ: 182 Lê Duẩn - TP Vinh - Nghệ An</p>
+                                        <p class="phone">Phone/Fax:<a href="tel:0123456789"> 0123456789</a></p>
+                                        <p class="mail">Email:<a href="mailto:demo@example.com"> demo@example.com</a></p>
+                                        <p class="mail"><a href="https://demo@example.com/"> demo@example.com</a></p>
+                                        <!-- News letter area  End -->
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End single blog -->
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div class="container">
+                        <div class="line-shape-top line-height-1">
+                            <div class="row flex-md-row-reverse align-items-center">
+                                <div class="col-md-6 text-center text-md-end">
+                                    <div class="payment-mth"><a href="#"><img class="img img-fluid" src="~/assets/images/icons/payment.png" alt="payment-image"></a></div>
+                                </div>
+                                <div class="col-md-6 text-center text-md-start">
+                                    <p class="copy-text">
+                                        © 2025 <strong>ComputerShop</strong> Thực hiện <i class="fa fa-heart"
+                                                                                   aria-hidden="true"></i> Bởi <a class="company-name" href="https://themeforest.net/user/codecarnival/portfolio">
+                                            <strong> Codecarnival </strong>
+                                        </a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- OffCanvas Menu Start -->
+            <div id="offcanvas-mobile-menu" class="offcanvas offcanvas-mobile-menu">
+                <button class="offcanvas-close"></button>
+                <div class="user-panel">
+                    <ul>
+                        <li><a href="tel:0123456789"><i class="fa fa-phone"></i> +012 3456 789</a></li>
+                        <li><a href="mailto:demo@example.com"><i class="fa fa-envelope-o"></i> demo@example.com</a></li>
+                        <li><a href="my-account.html"><i class="fa fa-user"></i> Account</a></li>
+                    </ul>
+                </div>
+                <div class="inner customScroll">
+                    <div class="offcanvas-menu mb-4">
+                        <ul>
+                            <li>
+                                <a href="#"><span class="menu-text">Home</span></a>
+                            </li>
+                            <li><a href="/Product/Index">Shop</a></li>
+                            <li>
+                                <a href="/Blog/Index"><span class="menu-text">Blog</span></a>
+                            </li>
+                            <li><a href="/Contact/Index">Contact</a></li>
+                        </ul>
+                    </div>
+                    <!-- OffCanvas Menu End -->
+                    <div class="offcanvas-social mt-auto">
+                        <ul>
+                            <li>
+                                <a href="#"><i class="fa fa-facebook"></i></a>
+                            </li>
+                            <li>
+                                <a href="#"><i class="fa fa-twitter"></i></a>
+                            </li>
+                            <li>
+                                <a href="#"><i class="fa fa-google"></i></a>
+                            </li>
+                            <li>
+                                <a href="#"><i class="fa fa-youtube"></i></a>
+                            </li>
+                            <li>
+                                <a href="#"><i class="fa fa-instagram"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- OffCanvas Menu End -->
+        </div>
+        <!-- Footer Area End -->
+    </div>
+    <!-- Global Vendor, plugins JS -->
+    <!-- JS Files
+    ============================================ -->
+    <script src="~/assets/js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/js/vendor/jquery-3.6.0.min.js"></script>
+    <script src="~/assets/js/vendor/jquery-migrate-3.3.2.min.js"></script>
+    <script src="~/assets/js/vendor/modernizr-3.11.2.min.js"></script>
+    <script src="~/assets/js/plugins/jquery.countdown.min.js"></script>
+    <script src="~/assets/js/plugins/swiper-bundle.min.js"></script>
+    <script src="~/assets/js/plugins/scrollUp.js"></script>
+    <script src="~/assets/js/plugins/venobox.min.js"></script>
+    <script src="~/assets/js/plugins/jquery-ui.min.js"></script>
+    <script src="~/assets/js/plugins/mailchimp-ajax.js"></script>
+
+    <!-- Minify Version -->
+    <!-- <script src="~/assets/js/vendor.min.js"></script>
+    <script src="~/assets/js/plugins.min.js"></script>
+    <script src="~/assets/js/main.min.js"></script> -->
+    <!--Main JS (Common Activation Codes)-->
+    <script src="~/assets/js/main.js"></script>
+    <style>
+        .offcanvas-account .offcanvas-inner {
+            padding: 20px 24px;
+        }
+
+        .offcanvas-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .offcanvas-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .offcanvas-close {
+            font-size: 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .account-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .account-menu li {
+                margin-bottom: 16px;
+            }
+
+            .account-menu a {
+                font-size: 18px;
+                color: #1478ff;
+                text-decoration: none;
+            }
+
+                .account-menu a:hover {
+                    text-decoration: underline;
+                }
+
+    </style>
+</body>
+
+
+<!-- Mirrored from htmldemo.net/hmart/hmart/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 04 Nov 2025 15:31:52 GMT -->
+</html>
+

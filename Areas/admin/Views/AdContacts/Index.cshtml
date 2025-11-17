@@ -1,0 +1,115 @@
+﻿@model IEnumerable<DA.Models.TbContact>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="content-wrapper" style="min-height: 2080.4px;">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12 col-md-6">
+                    <h3 class="card-title">Quản lý liên hệ</h3> 
+                </div>
+                <div class="col-sm-12 col-md-6">
+                    <div id="example1_filter" class="dataTables_filter">
+                        <label class="search-label">
+                            Search:
+                            <input type="search" class="form-control form-control-sm">
+                        </label>
+
+                        <style>
+                            .search-label {
+                            display: flex;
+                            align-items: center;
+                            gap: 6px;
+                            }
+                        </style>
+                    </div>
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th style="width: 10px">Họ Tên</th>
+                                <th>Gmail</th>
+                                <th>Tin nhắn</th>
+                                <th style="width: 40px">Trạng thái xem</th>
+                                <th style="width: 10px">Thời gian liên hệ</th>
+                                <th>Hoạt động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int stt = 1;
+                            }
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@stt</td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Name)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Email)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Message)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.IsRead)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.CreatedDate)
+                                    </td>
+                                    <td>
+                                        <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.ContactId"><i class="fas fa-pencil-alt m-r-5"></i>Sửa</a>
+                                        <a class="dropdown-item" data-toggle="modal" data-target="#deleteModal-@item.ContactId">
+                                            <i class="fas fa-trash-alt m-r-5"></i> Xóa
+                                        </a>
+                                    </td>
+                                </tr>
+                                stt++;
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- /.card-body -->
+                <div class="card-footer clearfix">
+                    <ul class="pagination pagination-sm m-0 float-right">
+                        <li class="page-item"><a class="page-link" href="#">«</a></li>
+                        <li class="page-item"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">»</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+
+@foreach (var kh in Model)
+{
+    <div class="modal fade delete-modal" id="deleteModal-@kh.ContactId" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <img src="~/admin/assets/img/sent.png" alt="" width="50" height="46">
+                    <h3 class="delete_class">Bạn chắc chắn muốn xóa không?</h3>
+                    <div class="m-t-20 d-flex justify-content-between">
+                        <a href="#" class="btn btn-white me-1" data-dismiss="modal">Close</a> <!-- Sử dụng me-1 -->
+                        <form asp-action="Delete" asp-route-id="@kh.ContactId" class="mb-0">
+                            <button type="submit" class="btn btn-danger">Xóa</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

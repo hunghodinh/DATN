@@ -1,0 +1,47 @@
+﻿@using DA.Models;
+@model IList<TbPost>
+
+
+<!-- Sidebar single item -->
+<div class="sidebar-widget">
+    <h3 class="sidebar-title">Tin Tức Mới Nhất</h3>
+    <div class="recent-post-widget">
+        
+            @foreach(var p in Model){
+            <div class="recent-single-post d-flex">
+                <div class="thumb-side">
+                    <a href="#"><img src="~/@p.Image" alt="" /></a>
+                </div>
+                <div class="media-side">
+                    <span class="date"><i class="fa fa-calendar" aria-hidden="true"></i>@((p.CreatedDate != null) ? ((DateTime)p.CreatedDate).ToString("dd/MM/yyyy") : "")</span>
+                    <h5>
+                        <a asp-action="Details" asp-controller="Blog" asp-route-id="@p.PostId">
+                            @TruncateWords(p.Description ?? "", 5)
+                        </a>
+                    </h5>
+                </div>
+            </div>
+            }
+        
+    </div>
+</div>
+<!-- Blog area end here -->
+@functions {
+    /**
+     * Hàm này cắt một chuỗi theo số lượng từ mong muốn
+     * và tự động thêm "..."
+     */
+    public static string TruncateWords(string input, int wordCount)
+    {
+        if (string.IsNullOrEmpty(input))
+        {
+            return "Chưa có mô tả";
+        }
+        var words = input.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length <= wordCount)
+        {
+            return input;
+        }
+        return string.Join(" ", words.Take(wordCount)) + " ...";
+    }
+}

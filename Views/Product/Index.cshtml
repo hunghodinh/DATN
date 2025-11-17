@@ -1,0 +1,188 @@
+﻿@using Azure.Core
+@using DA.Models;
+@using System.Globalization;
+@model X.PagedList.IPagedList<TbProduct>
+@using X.PagedList.Mvc.Core
+@using X.PagedList.Web.Common
+
+
+<div class="breadcrumb-area">
+    <div class="container">
+        <div class="row align-items-center justify-content-center">
+            <div class="col-12 text-center">
+                <h2 class="breadcrumb-title">Product</h2>
+                <!-- breadcrumb-list start -->
+                <ul class="breadcrumb-list">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active">Product</li>
+                </ul>
+                <!-- breadcrumb-list end -->
+            </div>
+        </div>
+    </div>
+</div>
+<div class="shop-category-area pt-100px pb-100px">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-9 order-lg-last col-md-12 order-md-first">
+                <div class="shop-top-bar d-flex">
+                    <div class="search-widget">
+                        <form asp-action="Index" asp-controller="Product" method="get">
+                            <input type="text" value="@ViewBag.CurrentFilter" /><button type="submit"><i class="fa fa-search"></i></button>
+
+                        </form>
+
+                    </div>
+                </div>
+                <div class="shop-bottom-area">
+                    <div class="row">
+                        <div class="col">
+                            <div class="tab-content">
+                                <div class="row mb-n-30px">
+                                    @foreach (var item in Model)
+                                    {
+                                        <div class="col-lg-4 col-md-6 col-sm-6 col-xs-6 mb-30px">
+                                            <div class="product">
+                                                @if (item.IsHome == true)
+                                                {
+                                                    <span class="badges">
+                                                        <span class="new">New</span>
+                                                    </span>
+                                                }
+                                                <div class="thumb">
+                                                    <a class="image">
+                                                        <img src="@Url.Content(item.Image)" alt="" />
+                                                    </a>
+                                                </div>
+                                                <div class="content">
+                                                    <span class="category">
+                                                        <a href="#">@TruncateWords(item.Description ?? "", 3)</a>
+                                                    </span>
+                                                    <h5 class="title">
+                                                        <a href="single-product.html">
+                                                            @TruncateWords(item.Detail ?? "", 10)
+                                                        </a>
+                                                    </h5>
+                                                    <span class="price">
+                                                        <span class="new">
+                                                            @(item.PriceSale?.ToString("N0", new CultureInfo("vi-VN")) ?? "Liên hệ") vnd
+                                                        </span>
+                                                    </span>
+                                                </div>
+                                                <div class="actions">
+                                                    
+
+
+                                                    <button title="Add To Cart" class="action add-to-cart" data-bs-toggle="modal" data-bs-target="#exampleModal-Cart">
+                                                        <i class="pe-7s-shopbag"></i>
+                                                    </button>
+                                                    <button class="action wishlist" title="Wishlist" data-bs-toggle="modal" data-bs-target="#exampleModal-Wishlist">
+                                                        <i class="pe-7s-like"></i>
+                                                    </button>
+                                                    <a asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId" class="action quickview">
+                                                        <i class="pe-7s-look"></i>
+                                                    </a>
+                                                    <button class="action compare" title="Compare" data-bs-toggle="modal" data-bs-target="#exampleModal-Compare">
+                                                        <i class="pe-7s-refresh-2"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pro-pagination-style text-center text-lg-end" data-aos="fade-up" data-aos-delay="200">
+                        <div class="pages">
+                            @Html.PagedListPager(Model, page => Url.Action("Index", "Product",
+                                     new
+                                     {
+                                         page = page,
+                                         categoryId = ViewBag.CurrentCategory,
+                                         searchString = ViewBag.CurrentFilter
+                                     }),
+                                     new PagedListRenderOptions
+                            {
+                                LiElementClasses = new[] { "li" },
+                                PageClasses = new[] { "page-link" },
+                                DisplayEllipsesWhenNotShowingAllPageNumbers = true,
+                                DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                                DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                                LinkToPreviousPageFormat = "<i class=\"fa fa-angle-left\"></i>",
+                                LinkToNextPageFormat = "<i class=\"fa fa-angle-right\"></i>"
+                            })
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            @{
+                var categoriesWithCount = ViewBag.Categories as dynamic;
+                int? currentCategory = ViewBag.CurrentCategory as int?;
+            }
+
+            <div class="col-lg-3 order-lg-first col-md-12 order-md-last">
+                <div class="shop-sidebar-wrap">
+                    <div class="sidebar-widget">
+                        <h4 class="sidebar-title">Tìm kiếm theo hãng</h4>
+                        <div class="sidebar-widget-category">
+                            <ul>
+                                <li>
+                                    <a href="@Url.Action("Index", "Product", new { categoryId = (int?)null })" class="@(currentCategory == null ? "selected m-0" : "")">
+                                        Tất cả
+                                    </a>
+                                </li>
+
+                                @foreach (var item in categoriesWithCount)
+                                {
+                                    var cat = item.Category; // Lấy đối tượng TbProductCategory
+                                    int count = item.ProductCount; // Lấy số lượng đã đếm sẵn
+                                    <li>
+                                        <a href="@Url.Action("Index", "Product", new { categoryId = cat.CategoryId })" class="@(currentCategory == cat.CategoryId ? "selected m-0" : "")">
+
+                                            <img src="@Url.Content(cat.Icon)"
+                                                 alt="@cat.Title"
+                                                 style="width: 75px; height: 28px; object-fit: contain; vertical-align: middle; margin-right: 8px;" />
+
+                                            <span>(@count)</span>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Shop Page End  -->
+@functions {
+    /**
+     * Hàm này cắt một chuỗi theo số lượng từ mong muốn
+     * và tự động thêm "..."
+     */
+    public static string TruncateWords(string input, int wordCount)
+    {
+        // 1. Kiểm tra xem chuỗi có null hoặc rỗng không
+        if (string.IsNullOrEmpty(input))
+        {
+            return "Chưa có mô tả"; // Hoặc trả về chuỗi rỗng: ""
+        }
+
+        // 2. Tách chuỗi thành mảng các từ
+        var words = input.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+        // 3. Nếu số từ ít hơn_hoặc bằng_ mức mong muốn, trả về nguyên bản
+        if (words.Length <= wordCount)
+        {
+            return input;
+        }
+
+        // 4. Nếu dài hơn, lấy đúng 5 từ và thêm "..."
+        return string.Join(" ", words.Take(wordCount)) + " ...";
+    }
+}

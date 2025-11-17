@@ -1,0 +1,146 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@using X.PagedList.Web.Common
+@model IPagedList<DA.Models.TbProduct>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="content-wrapper" style="min-height: 2080.4px;">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Quản lý sản phẩm</h3>
+                            <div class="card-tools">
+                                <form asp-action="Index" asp-controller="AdProduct" method="get">
+                                    <div class="input-group input-group-sm" style="width: 250px;">
+                                        <input type="text" name="searchString" class="form-control float-right"
+                                               placeholder="Tìm kiếm sản phẩm..." value="@ViewData["CurrentFilter"]">
+
+                                        <div class="input-group-append">
+                                            <button type="submit" class="btn btn-default">
+                                                <i class="fas fa-search"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Stt</th>
+                                        <th>Tiêu đề sản phẩm</th>
+                                        <th>Mô tả chi tiết</th>
+                                        <th>Ảnh sản phẩm</th>
+                                        <th>Số lượng còn</th>
+                                        <th>Sản phẩm mới</th>
+                                        <th>Sản phẩm sale</th>
+                                        <th>Sản phẩm hot</th>
+                                        <th>Trạng thái sp</th>
+                                        <th>Hoạt động</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int stt = 1;
+                                    }
+                                    @foreach (var pr in Model)
+                                    {
+                                        <tr>
+                                            <td>@(stt++)</td>
+                                            <td>@TruncateWords(pr.Description ?? "", 3)</td>
+                                            <td>@TruncateWords(pr.Detail ?? "", 10)</td>
+                                            <td>
+                                                <img src="@pr.Image" alt="Hình ảnh" style="width: 40px; max-height: 40px; object-fit: cover;" />
+                                            </td>
+                                            <td>@pr.Quantity</td>
+                                            <td>@Html.DisplayFor(modelItem => pr.IsHome)</td>
+                                            <td>@Html.DisplayFor(modelItem => pr.IsSale)</td>
+                                            <td>@Html.DisplayFor(modelItem => pr.IsHot)</td>
+                                            <td>@(pr.IsActive ? "Hoạt động" : "Tạm ẩn")</td>
+                                            <td>
+                                                <a class="dropdown-item" asp-action="Edit" asp-route-id="@pr.ProductId"><i class="fas fa-pencil-alt m-r-5"></i>Sửa</a>
+                                                <a class="dropdown-item delete-action" data-toggle="modal" data-target="#deleteModal-@pr.ProductId"><i class="fas fa-trash-alt m-r-5"></i> Xóa</a>
+
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        </div>
+                    </div>
+                <div class="card-footer clearfix">
+                    @Html.PagedListPager(Model, page => Url.Action("Index",
+                             new { page = page, searchString = ViewData["CurrentFilter"] }), 
+                             new PagedListRenderOptions
+                    {
+                        ContainerDivClasses = new[] { "pagination-container" },
+                        LiElementClasses = new[] { "page-item" },
+                        PageClasses = new[] { "page-link" },
+                        UlElementClasses = new[] { "pagination", "pagination-sm", "m-0", "float-right" },
+                        ActiveLiElementClass = "active",
+                        DisplayLinkToFirstPage = PagedListDisplayMode.IfNeeded,
+                        DisplayLinkToLastPage = PagedListDisplayMode.IfNeeded
+                    })
+                </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+@foreach (var pr in Model)
+{
+    <div class="modal fade delete-modal" id="deleteModal-@pr.ProductId" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <img src="~/admin/Assets/sent.png" alt="" width="50" height="46">
+                    <h3 class="delete_class">Bạn chắc chắn muốn xóa không?</h3>
+                    <div class="m-t-20 d-flex justify-content-between">
+                        <a href="#" class="btn btn-white me-1" data-dismiss="modal">Close</a>
+                        <form asp-action="Delete" asp-route-id="@pr.ProductId" class="mb-0">
+                            <button type="submit" class="btn btn-danger">Xóa</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@functions {
+    /**
+     * Hàm này cắt một chuỗi theo số lượng từ mong muốn
+     * và tự động thêm "..."
+     */
+    public static string TruncateWords(string input, int wordCount)
+    {
+        // 1. Kiểm tra xem chuỗi có null hoặc rỗng không
+        if (string.IsNullOrEmpty(input))
+        {
+            return "Chưa có mô tả"; // Hoặc trả về chuỗi rỗng: ""
+        }
+
+        // 2. Tách chuỗi thành mảng các từ
+        var words = input.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+        // 3. Nếu số từ ít hơn_hoặc bằng_ mức mong muốn, trả về nguyên bản
+        if (words.Length <= wordCount)
+        {
+            return input;
+        }
+
+        // 4. Nếu dài hơn, lấy đúng 5 từ và thêm "..."
+        return string.Join(" ", words.Take(wordCount)) + " ...";
+    }
+}

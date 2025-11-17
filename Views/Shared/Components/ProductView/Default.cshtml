@@ -1,0 +1,208 @@
+﻿@using DA.Models;
+@using System.Globalization
+@model IList<TbProduct>
+
+<!-- Product Area Start -->
+<div class="product-area pb-100px" style="padding: 20px;">
+    <div class="container">
+        
+        <!-- Section Title & Tab Start -->
+        <div class="row">
+            <div class="col-12">
+                <!-- Tab Start -->
+                <div class="section-title text-center m-0">
+                    <ul class="product-tab-nav nav justify-content-start align-items-center">
+                        <li class="nav-item">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#news">NEW</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#banchay">HOT</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#sale">SALE</button>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Tab End -->
+            </div>
+        </div>
+        <!-- Section Title & Tab End -->
+        <div class="row">
+            <div class="col">
+                <div class="tab-content mt-60px">
+                    <!-- 1st tab start -->
+                    <div class="tab-pane fade show active" id="news">
+                        <div class="row mb-n-30px">
+                            @foreach (var pr in Model.Where(x => x.IsHome == true).Take(4))
+                            {
+                                <div class="col-lg-4 col-xl-3 col-md-6 col-sm-6 col-xs-6 mb-30px">
+                                    <!-- Single Prodect -->
+                                    <div class="product">
+                                        <span class="badges">
+                                            <span class="new">News</span>
+                                        </span>
+                                        <div class="thumb">
+                                            <a href="single-product.html" class="image">
+                                                <img src="@pr.Image" alt="Product" />
+                                            </a>
+                                        </div>
+                                        <div class="content">
+                                            <span class="category"><a href="#">@TruncateWords(pr.Description ?? "", 3)</a></span>
+                                            <h5 class="title">
+                                                <a href="single-product.html">
+                                                    @TruncateWords(pr.Detail ?? "", 10)
+                                                </a>
+                                            </h5>
+                                            <span class="price">
+                                                <span class="new">@(pr.PriceSale?.ToString("N0", new CultureInfo("vi-VN")) ?? "Liên hệ")vnd</span>
+                                            </span>
+                                        </div>
+                                        <div class="actions">
+                                            <button title="Add To Cart" class="action add-to-cart" data-bs-toggle="modal" data-bs-target="#exampleModal-Cart">
+                                                <i class="pe-7s-shopbag"></i>
+                                            </button>
+                                            <button class="action wishlist" title="Wishlist" data-bs-toggle="modal" data-bs-target="#exampleModal-Wishlist">
+                                                <i class="pe-7s-like"></i>
+                                            </button>
+                                            <a asp-controller="Product" asp-action="Details" asp-route-id="@pr.ProductId" class="action quickview">
+                                                <i class="pe-7s-look"></i>
+                                            </a>
+                                            <button class="action compare" title="Compare" data-bs-toggle="modal" data-bs-target="#exampleModal-Compare">
+                                                <i class="pe-7s-refresh-2"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <!-- 1st tab end -->
+                    <!-- 2nd tab start -->
+                    <div class="tab-pane fade" id="banchay">
+                        <div class="row">
+                            @foreach (var pr in Model.Where(x => x.IsHot == true).Take(4))
+                            {
+                                <div class="col-lg-4 col-xl-3 col-md-6 col-sm-6 col-xs-6 mb-30px">
+                                    <!-- Single Prodect -->
+                                    <div class="product">
+                                        <span class="badges">
+                                            <span class="new">Hot</span>
+                                        </span>
+                                        <div class="thumb">
+                                            <a href="single-product.html" class="image">
+                                                <img src="@pr.Image" alt="Product" />
+                                            </a>
+                                        </div>
+                                        <div class="content">
+                                            <span class="category"><a href="#">@TruncateWords(pr.Description ?? "", 3)</a></span>
+                                            <h5 class="title">
+                                                <a href="single-product.html">
+                                                    @TruncateWords(pr.Detail ?? "", 10)
+                                                </a>
+                                            </h5>
+                                            <span class="price">
+                                                <span class="old">@(pr.Price?.ToString("N0", new CultureInfo("vi-VN")) ?? "Liên hệ")vnd</span>
+                                                <span class="new">@(pr.PriceSale?.ToString("N0", new CultureInfo("vi-VN")) ?? "Liên hệ")vnd</span>
+                                            </span>
+                                        </div>
+                                        <div class="actions">
+                                            <button title="Add To Cart" class="action add-to-cart" data-bs-toggle="modal" data-bs-target="#exampleModal-Cart">
+                                                <i class="pe-7s-shopbag"></i>
+                                            </button>
+                                            <button class="action wishlist" title="Wishlist" data-bs-toggle="modal" data-bs-target="#exampleModal-Wishlist">
+                                                <i class="pe-7s-like"></i>
+                                            </button>
+                                            <a asp-controller="Product" asp-action="Details" asp-route-id="@pr.ProductId" class="action quickview">
+                                                <i class="pe-7s-look"></i>
+                                            </a>
+                                            <button class="action compare" title="Compare" data-bs-toggle="modal" data-bs-target="#exampleModal-Compare">
+                                                <i class="pe-7s-refresh-2"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <!-- 2nd tab end -->
+                    <!-- 3rd tab start -->
+                    <div class="tab-pane fade" id="sale">
+                        <div class="row">
+                            
+                            @foreach (var pr in Model.Where(x => x.IsSale == true).Take(4))
+                            {
+                                <div class="col-lg-4 col-xl-3 col-md-6 col-sm-6 col-xs-6 mb-30px">
+                                    <!-- Single Prodect -->
+                                    <div class="product">
+                                        <span class="badges">
+                                            <span class="new">Sale</span>
+                                        </span>
+                                        <div class="thumb">
+                                            <a href="single-product.html" class="image">
+                                                <img src="@pr.Image" alt="Product" />
+                                            </a>
+                                        </div>
+                                        <div class="content">
+                                            <span class="category"><a href="#">@TruncateWords(pr.Description ?? "", 3)</a></span>
+                                            <h5 class="title">
+                                                <a href="single-product.html">
+                                                    @TruncateWords(pr.Detail ?? "", 10)
+                                                </a>
+                                            </h5>
+                                            <span class="price">
+                                                <span class="old">@(pr.Price?.ToString("N0", new CultureInfo("vi-VN")) ?? "Liên hệ")vnd</span>
+                                                <span class="new">@(pr.PriceSale?.ToString("N0", new CultureInfo("vi-VN")) ?? "Liên hệ")vnd</span>
+                                            </span>
+                                        </div>
+                                        <div class="actions">
+                                            <button title="Add To Cart" class="action add-to-cart" data-bs-toggle="modal" data-bs-target="#exampleModal-Cart">
+                                                <i class="pe-7s-shopbag"></i>
+                                            </button>
+                                            <button class="action wishlist" title="Wishlist" data-bs-toggle="modal" data-bs-target="#exampleModal-Wishlist">
+                                                <i class="pe-7s-like"></i>
+                                            </button>
+                                            <a asp-controller="Product" asp-action="Details" asp-route-id="@pr.ProductId" class="action quickview">
+                                                <i class="pe-7s-look"></i>
+                                            </a>
+                                            <button class="action compare" title="Compare" data-bs-toggle="modal" data-bs-target="#exampleModal-Compare">
+                                                <i class="pe-7s-refresh-2"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <!-- 3rd tab end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Product Area End -->
+@functions {
+    /**
+     * Hàm này cắt một chuỗi theo số lượng từ mong muốn
+     * và tự động thêm "..."
+     */
+    public static string TruncateWords(string input, int wordCount)
+    {
+        // 1. Kiểm tra xem chuỗi có null hoặc rỗng không
+        if (string.IsNullOrEmpty(input))
+        {
+            return "Chưa có mô tả"; // Hoặc trả về chuỗi rỗng: ""
+        }
+
+        // 2. Tách chuỗi thành mảng các từ
+        var words = input.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+        // 3. Nếu số từ ít hơn_hoặc bằng_ mức mong muốn, trả về nguyên bản
+        if (words.Length <= wordCount)
+        {
+            return input;
+        }
+
+        // 4. Nếu dài hơn, lấy đúng 5 từ và thêm "..."
+        return string.Join(" ", words.Take(wordCount)) + " ...";
+    }
+}
